@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="單字卡">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="給台灣學習者的英文單字卡。B1–C1 高頻字，可加入 iPhone 主畫面離線練習。">
+  <title>單字卡 Vocab Flash</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="top-row">
+        <div class="titles">
+          <p class="eyebrow" id="eyebrow">英文單字卡</p>
+          <h1 id="title">練習</h1>
+        </div>
+        <button id="speedBtn" class="speed" type="button" aria-label="語速 1 倍">1×</button>
+      </div>
+      <div id="progressWrap" class="progress-wrap">
+        <div class="progress-meta">
+          <span id="cardCount">Card 1 / 20</span>
+          <span id="correctRate">正確率 —</span>
+        </div>
+        <div class="bar" aria-hidden="true"><div id="barFill" class="bar-fill"></div></div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="viewStudy" class="view">
+        <p id="audioBanner" class="banner">點一下畫面開啟發音。之後會自動朗讀單字。</p>
+        <div id="cardStage" class="stage">
+          <div id="cardScene" class="scene">
+            <div id="card" class="card" tabindex="0" role="button" aria-label="單字卡，點一下翻面">
+              <div class="face front" id="faceFront"></div>
+              <div class="face back" id="faceBack"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tools" id="tools">
+          <button id="speakWord" class="tool" type="button" data-speak="word">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+            </span>
+            <span>單字</span>
+          </button>
+          <button id="speakSentence" class="tool" type="button" data-speak="sentence">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12z"/></svg>
+            </span>
+            <span>例句</span>
+          </button>
+          <button id="starBtn" class="tool star" type="button" aria-label="收藏" aria-pressed="false">☆</button>
+        </div>
+        <p id="fallback" class="fallback hidden">
+          <button id="fallbackBtn" type="button">Tap to Play Sound</button>
+        </p>
+        <p class="hint" id="gestureHint">左右滑動換卡 · 點卡片翻面</p>
+        <div class="grades" id="grades">
+          <button id="btnDont" class="grade dont" type="button"><span>Don't Know</span><small>不熟</small></button>
+          <button id="btnLearn" class="grade learn" type="button"><span>Still Learning</span><small>還在學</small></button>
+          <button id="btnKnow" class="grade know" type="button"><span>I Know It</span><small>我會了</small></button>
+        </div>
+        <section id="done" class="done hidden"></section>
+        <section id="emptyFav" class="empty hidden"></section>
+      </section>
+
+      <section id="viewUnits" class="view hidden">
+        <div id="unitList" class="unit-list"></div>
+        <p class="credit">中文釋義來自 ECDICT（MIT）。例句為本應用原創。單字依當代語料頻率由高到低排列，已排除初級字，範圍約為 CEFR B1–C1。</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="主要功能">
+      <button id="tabStudy" class="tab active" type="button" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5zM6.5 17H18V5H6.5a.5.5 0 0 0-.5.5V17z"/></svg>
+        <span>學習</span>
+      </button>
+      <button id="tabUnits" class="tab" type="button" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z"/></svg>
+        <span>單元</span>
+      </button>
+      <button id="tabFav" class="tab" type="button" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3.6l2.3 4.7 5.2.8-3.8 3.6.9 5.2L12 15.8 7.4 17.9l.9-5.2L4.5 9.1l5.2-.8L12 3.6z"/></svg>
+        <span>My Favorites (<em id="favCount">0</em>)</span>
+        <span class="tab-sub">收藏複習區</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="installSheet" class="sheet hidden" role="dialog" aria-labelledby="installTitle">
+    <div class="sheet-card">
+      <h2 id="installTitle">加入主畫面</h2>
+      <p>用 iPhone 的 Safari 開啟本頁，點下方分享按鈕，再選「加入主畫面」。之後會以全螢幕開啟，沒有 Safari 網址列。</p>
+      <button id="installOk" type="button">知道了</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
